@@ -80,5 +80,5 @@ data/
 ├── ImageSets/train.txt      # One image name per line (without extension)
 ├── ImageSets/val.txt
 ├── JPEGImage/xxx.jpg        # Original images
-└── SegmentationClass/xxx.png # Labels (pixel 0=background, 1=target)
+└── SegmentationClass/xxx.png # Labels
 ```

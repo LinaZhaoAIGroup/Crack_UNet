@@ -81,5 +81,5 @@ data/
 ├── ImageSets/train.txt      # 每行一个图片名（不含扩展名）
 ├── ImageSets/val.txt
 ├── JPEGImage/xxx.jpg        # 原图
-└── SegmentationClass/xxx.png # 标签（像素值 0=背景, 1=目标）
+└── SegmentationClass/xxx.png # 标签
 ```
