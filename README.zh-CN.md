@@ -8,10 +8,6 @@
 ├── train.py                 # 训练入口
 ├── predict.py               # 预测入口（支持单图/视频/批量/ONNX 模式）
 ├── unet.py                  # 预测封装类（模型加载 + 推理 + 可视化）
-├── get_miou.py              # 计算验证集 mIoU 指标
-├── json_to_dataset.py       # JSON 标注 → VOC 格式数据集转换
-├── summary.py               # 打印模型结构摘要
-├── parm.py                  # 打印模型参数量
 │
 ├── nets/                    # 模型定义
 │   ├── IMU.py               # 当前使用的增强 UNet++（LTOM + LCE + UpBilinear）

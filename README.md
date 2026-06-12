@@ -8,10 +8,6 @@ A PyTorch-based enhanced UNet++ semantic segmentation project for image crack de
 ├── train.py                 # Training entry point
 ├── predict.py               # Inference (single image / video / batch / ONNX)
 ├── unet.py                  # Inference wrapper (model loading + prediction + visualization)
-├── get_miou.py              # Calculate mIoU on validation set
-├── json_to_dataset.py       # Convert JSON annotations to VOC dataset format
-├── summary.py               # Print model architecture summary
-├── parm.py                  # Print model parameter count
 │
 ├── nets/                    # Model definitions
 │   ├── IMU.py               # Enhanced UNet++ (LTOM + LCE + UpBilinear)
