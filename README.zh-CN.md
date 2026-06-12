@@ -72,13 +72,6 @@ python predict.py
 python train.py
 ```
 
-训练前需在 `train.py` 中调整关键参数：
-- `num_classes` — 类别数（背景 + 目标类别数）
-- `dataset_path` — 数据集根目录
-- `input_shape` — 输入尺寸
-- `UnFreeze_Epoch` — 训练总轮数
-- `save_dir` — 权重保存目录
-
 ## 数据集格式
 
 数据目录需包含三个子目录：

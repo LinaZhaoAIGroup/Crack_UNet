@@ -71,13 +71,6 @@ Available modes:
 python train.py
 ```
 
-Key parameters to adjust in `train.py` before training:
-- `num_classes` — Number of classes (background + target classes)
-- `dataset_path` — Dataset root directory
-- `input_shape` — Input dimensions
-- `UnFreeze_Epoch` — Total training epochs
-- `save_dir` — Weight save directory
-
 ## Dataset Format
 
 The dataset directory must contain three subdirectories:
