@@ -1,4 +1,4 @@
-# Semantic Segmentation — Crack Detection
+# Additive Manufacturing Crack Detection and Segmentation
 
 A PyTorch-based enhanced UNet++ semantic segmentation project for image crack detection. The model extends standard UNet++ with crack-specific modules: LTOM (Long-Thin Object Enhancement) and LCE (Local Connectivity Enhancement).
 
