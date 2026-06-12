@@ -1,96 +1,95 @@
-# 语义分割 — 裂缝检测
+# Semantic Segmentation — Crack Detection
 
-基于 PyTorch 的增强 UNet++ 语义分割项目，专用于图像裂缝（Crack）检测。模型在标准 UNet++ 基础上加入了裂缝专用的 LTOM（细长物体增强）和 LCE（局部连通性增强）模块。
+A PyTorch-based enhanced UNet++ semantic segmentation project for image crack detection. The model extends standard UNet++ with crack-specific modules: LTOM (Long-Thin Object Enhancement) and LCE (Local Connectivity Enhancement).
 
-## 目录结构
+## Directory Structure
 
 ```
-├── train.py                 # 训练入口
-├── predict.py               # 预测入口（支持单图/视频/批量/ONNX 模式）
-├── unet.py                  # 预测封装类（模型加载 + 推理 + 可视化）
-├── get_miou.py              # 计算验证集 mIoU 指标
-├── json_to_dataset.py       # JSON 标注 → VOC 格式数据集转换
-├── summary.py               # 打印模型结构摘要
-├── parm.py                  # 打印模型参数量
+├── train.py                 # Training entry point
+├── predict.py               # Inference (single image / video / batch / ONNX)
+├── unet.py                  # Inference wrapper (model loading + prediction + visualization)
+├── get_miou.py              # Calculate mIoU on validation set
+├── json_to_dataset.py       # Convert JSON annotations to VOC dataset format
+├── summary.py               # Print model architecture summary
+├── parm.py                  # Print model parameter count
 │
-├── nets/                    # 模型定义
-│   ├── IMU.py               # 当前使用的增强 UNet++（LTOM + LCE + UpBilinear）
-│   ├── UNet2Plus.py         # 标准 UNet++
-│   └── ...                  # 训练辅助模块
+├── nets/                    # Model definitions
+│   ├── IMU.py               # Enhanced UNet++ (LTOM + LCE + UpBilinear)
+│   ├── UNet2Plus.py         # Standard UNet++
+│   └── ...                  # Training helper modules
 │
-├── utils/                   # 工具模块
-│   ├── dataloader.py        # 数据加载 + 增强
-│   ├── callbacks.py         # 训练回调（Loss 记录、mIoU 评估）
-│   ├── utils_fit.py         # 单 epoch 训练逻辑
-│   ├── utils_metrics.py     # 分割指标计算
-│   └── utils.py             # 通用工具函数
+├── utils/                   # Utility modules
+│   ├── dataloader.py        # Data loading & augmentation
+│   ├── callbacks.py         # Training callbacks (loss logging, mIoU evaluation)
+│   ├── utils_fit.py         # Per-epoch training logic
+│   ├── utils_metrics.py     # Segmentation metrics
+│   └── utils.py             # General utility functions
 │
-├── data/                    # CrackII 数据集
+├── data/                    # CrackII dataset
 │   ├── ImageSets/           # train.txt / val.txt
-│   ├── JPEGImage/           # 原图（.jpg）
-│   └── SegmentationClass/   # 标签（.png）
+│   ├── JPEGImage/           # Original images (.jpg)
+│   └── SegmentationClass/   # Labels (.png)
 │
-├── data1/                   # CrackI 数据集
+├── data1/                   # CrackI dataset
 │   ├── ImageSets/
 │   ├── JPEGImage/
 │   └── SegmentationClass/
 │
-├── data_sample/             # 测试用样例图片（predict.py 测试）
+├── data_sample/             # Sample images for testing
 │
-└── weight/                  # 预训练权重
+└── weight/                  # Pretrained weights
     ├── crackI_best_epoch_weights.pth
     └── crackII_best_epoch_weights.pth
 ```
 
-## 资源下载
+## Resources
 
-- 预训练权重：[下载链接](https://ihepbox.ihep.ac.cn/ihepbox/index.php/apps/files/?dir=/weight&fileid=164783073)
-- GIF时序数据：[下载链接](https://ihepbox.ihep.ac.cn/ihepbox/index.php/apps/files/?dir=/data&fileid=164782925)
+- Pretrained weights: [Download](https://ihepbox.ihep.ac.cn/ihepbox/index.php/apps/files/?dir=/weight&fileid=164783073)
+- GIF time-series data: [Download](https://ihepbox.ihep.ac.cn/ihepbox/index.php/apps/files/?dir=/data&fileid=164782925)
 
-## 环境要求
+## Requirements
 
 - Python 3.7+
 - PyTorch 1.7+
 - opencv-python, PIL, numpy, matplotlib, tqdm, scipy
-- tensorboard（可选，用于训练可视化）
+- tensorboard (optional, for training visualization)
 
-## 快速开始
+## Quick Start
 
-### 1. 预测
+### 1. Prediction
 
-使用 `data_sample/` 中的样例图片测试预测效果：
+Use sample images in `data_sample/` to test predictions:
 
 ```bash
-# 在 predict.py 中设置 mode = "predict" 单图模式后运行
+# Set mode = "predict" in predict.py for single-image mode, then run:
 python predict.py
 ```
 
-可用模式：
-- `predict` — 单张图片预测
-- `dir_predict` — 批量预测文件夹
+Available modes:
+- `predict` — Single image prediction
+- `dir_predict` — Batch prediction for a directory
 
-
-### 2. 训练
+### 2. Training
 
 ```bash
 python train.py
 ```
 
-训练前需在 `train.py` 中调整关键参数：
-- `num_classes` — 类别数（背景 + 目标类别数）
-- `dataset_path` — 数据集根目录
-- `input_shape` — 输入尺寸
-- `UnFreeze_Epoch` — 训练总轮数
-- `save_dir` — 权重保存目录
+Key parameters to adjust in `train.py` before training:
+- `num_classes` — Number of classes (background + target classes)
+- `dataset_path` — Dataset root directory
+- `input_shape` — Input dimensions
+- `UnFreeze_Epoch` — Total training epochs
+- `save_dir` — Weight save directory
 
-## 数据集格式
+## Dataset Format
 
-数据目录需包含三个子目录：
+The dataset directory must contain three subdirectories:
 
 ```
 data/
-├── ImageSets/train.txt      # 每行一个图片名（不含扩展名）
+├── ImageSets/train.txt      # One image name per line (without extension)
 ├── ImageSets/val.txt
-├── JPEGImage/xxx.jpg        # 原图
-└── SegmentationClass/xxx.png # 标签（像素值 0=背景, 1=目标）
+├── JPEGImage/xxx.jpg        # Original images
+└── SegmentationClass/xxx.png # Labels (pixel 0=background, 1=target)
 ```
